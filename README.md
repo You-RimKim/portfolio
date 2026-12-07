@@ -1,2 +1,2 @@
-# website-portfolio
+# You-Rim Kim
 YRK Website Portfolio
