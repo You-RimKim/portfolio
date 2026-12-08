@@ -234,9 +234,9 @@ body::after {
 .about__title { font-size: var(--t-h2); line-height: .92; letter-spacing: -.02em; margin-bottom: 2rem; }
 .about__lead { margin-bottom: 2.5rem; }
 
-.about__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(11rem, 20vw, 17rem); gap: clamp(1.5rem, 5vw, 5rem); align-items: stretch; }
+.about__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 26vw, 21rem); gap: clamp(1.5rem, 5vw, 5rem); align-items: stretch; }
 .about__reel { margin: 0; display: flex; }
-.about__reel .photo { flex: 1; min-height: 20rem; max-height: 44rem; border-radius: 1.25rem; }
+.about__reel .photo { flex: 1; min-height: 20rem; max-height: 48rem; border-radius: 1.25rem; }
 .about__reel .photo video { position: absolute; inset: 0; }
 .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .index li {
