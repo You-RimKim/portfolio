@@ -334,6 +334,8 @@ body::after {
 .reel { scroll-snap-align: start; margin: 0; min-width: 0; }
 .reel .photo { aspect-ratio: 9 / 16; border-radius: 1.25rem; cursor: pointer; }
 .reel .photo video { position: absolute; inset: 0; }
+.reel--photo .photo { cursor: default; }
+.reel--photo .photo img { position: absolute; inset: 0; }
 .reel__play {
   position: absolute; right: .8rem; bottom: .8rem; z-index: 2;
   width: 2.6rem; height: 2.6rem; border-radius: 50%;
