@@ -27,14 +27,15 @@
     nav.classList.add("is-solid");
   }
 
-  /* Career slider */
-  var track = document.querySelector(".track");
-  var prev = document.querySelector("[data-prev]");
-  var next = document.querySelector("[data-next]");
-  if (track && prev && next) {
+  /* Sliders: any scroller marked data-track, with prev/next buttons in the same section */
+  document.querySelectorAll("[data-track]").forEach(function (track) {
+    var scope = track.closest("section") || document;
+    var prev = scope.querySelector("[data-prev]");
+    var next = scope.querySelector("[data-next]");
+    if (!prev || !next) return;
     var step = function () {
-      var card = track.querySelector(".job");
-      return card ? card.getBoundingClientRect().width + 16 : 320;
+      var item = track.firstElementChild;
+      return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16) : 320;
     };
     var update = function () {
       prev.disabled = track.scrollLeft < 4;
@@ -42,10 +43,14 @@
     };
     prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
     next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
+    });
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
-  }
+  });
 
   /* Reels: play on hover (desktop) or with the play button */
   document.querySelectorAll(".reel").forEach(function (reel) {
