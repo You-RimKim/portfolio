@@ -58,19 +58,29 @@
     var btn = reel.querySelector(".reel__play");
     if (!video || !btn) return;
     var setState = function () {
-      var playing = !video.paused;
+      var playing = !video.paused && !video.muted;
       btn.textContent = playing ? "❚❚" : "▶";
-      btn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + btn.dataset.label);
+      btn.setAttribute("aria-label", (playing ? "Pause " : "Play with sound: ") + btn.dataset.label);
     };
+    // the button plays with sound; hovering gives a silent preview
     btn.addEventListener("click", function () {
-      if (video.paused) { video.muted = true; video.play(); } else { video.pause(); }
+      if (video.paused || video.muted) {
+        document.querySelectorAll(".reel video").forEach(function (v) { if (v !== video) v.pause(); });
+        video.muted = false;
+        video.play().catch(function () {});
+      } else {
+        video.pause();
+      }
     });
     if (window.matchMedia("(hover: hover)").matches) {
-      reel.addEventListener("mouseenter", function () { video.muted = true; video.play().catch(function () {}); });
-      reel.addEventListener("mouseleave", function () { video.pause(); });
+      reel.addEventListener("mouseenter", function () {
+        if (video.paused) { video.muted = true; video.play().catch(function () {}); }
+      });
+      reel.addEventListener("mouseleave", function () { if (video.muted) video.pause(); });
     }
     video.addEventListener("play", setState);
     video.addEventListener("pause", setState);
+    video.addEventListener("volumechange", setState);
     setState();
   });
 
