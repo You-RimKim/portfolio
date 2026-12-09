@@ -109,6 +109,7 @@ body::after {
 
 /* ---------- shared section scaffolding ---------- */
 .spread { position: relative; padding: clamp(5rem, 9vw, 9rem) 0; overflow: hidden; }
+.spread--logos-end { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
 .on-burgundy { background: var(--burgundy); color: var(--paper); }
 .on-olive    { background: var(--olive); color: var(--paper); }
 .on-jade     { background: var(--jade); color: var(--ink); }
@@ -182,7 +183,7 @@ body::after {
   position: relative;
   justify-items: center;
   display: grid; place-items: center; align-content: center;
-  margin: clamp(1.5rem, 3vw, 2.5rem) 0;
+  margin-block: clamp(1.5rem, 3vw, 2.5rem);
 }
 /* the moon gate: a round opening into the portrait */
 .moon {
@@ -217,7 +218,20 @@ body::after {
 .cover__bottom { display: flex; justify-content: center; }
 .cover__role { font-size: var(--t-small); font-weight: 500; margin: 0 0 .7rem; color: var(--blush); }
 .cover__line { font-family: var(--serif); font-size: var(--t-lead); line-height: 1.25; max-width: 30ch; margin: 0; }
-.cover__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+.cover__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: clamp(1.25rem, 3vw, 2rem); }
+.cover__text { text-align: center; }
+@media (min-width: 900px) {
+  .cover__stage {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 6rem); justify-items: stretch; align-items: center;
+  }
+  .cover__text { order: -1; text-align: left; }
+  .cover__name { margin: 0; text-align: left; padding: 0; font-size: clamp(4.5rem, 1rem + 8.6vw, 10.5rem); line-height: .88; }
+  .cover__name .nw { display: block; }
+  .cover__name .nw + .nw { padding-left: .9em; }
+  .cover__actions { justify-content: flex-start; margin-top: clamp(2rem, 4vw, 3rem); }
+  .moon { width: min(40vw, 36rem, 70svh); justify-self: end; }
+}
 
 @keyframes gate-open { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
 @keyframes name-rise { from { opacity: 0; transform: translateY(.4em); } to { opacity: 1; transform: none; } }
@@ -280,32 +294,40 @@ body::after {
 /* ==========================================================
    03 THE STRATEGIST
    ========================================================== */
-.strat__head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.strat__head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .strat__head p { margin: 0; }
 
 .now {
-  display: grid; grid-template-columns: 4fr 7fr; gap: clamp(2rem, 5vw, 5rem);
   border-top: 1px solid color-mix(in srgb, var(--paper) 55%, transparent);
   padding-top: 2rem;
 }
+.now__intro {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.now__intro p:last-child { margin-bottom: 0; }
 .now__role { font-size: var(--t-h3); line-height: 1.1; margin-bottom: .75rem; }
 .now__meta { font-size: var(--t-small); opacity: .8; }
-.now__brands { font-family: var(--serif); font-style: italic; font-size: 1.15rem; margin-top: 1.25rem; line-height: 1.4; }
+.now__brands { font-family: var(--serif); font-style: italic; font-size: 1.25rem; margin: 0 0 1rem; line-height: 1.4; }
 
 .results { list-style: none; margin: 0; padding: 0; }
+.results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .results li {
-  display: grid; grid-template-columns: minmax(7.5rem, 11rem) 1fr; gap: 1.5rem; align-items: baseline;
-  padding: 1rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  display: flex; flex-direction: column; gap: .8rem;
+  padding: .25rem clamp(1rem, 2vw, 1.75rem) .25rem 0;
+  border-right: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
 }
-.results li:first-child { padding-top: 0; }
+.results li + li { padding-left: clamp(1rem, 2vw, 1.75rem); }
+.results li:last-child { border-right: 0; }
 .results b { font: 400 clamp(2.2rem, 1.6rem + 2.2vw, 3.6rem)/1 var(--serif); letter-spacing: -.02em; color: var(--blush); }
-.results span { max-width: 40ch; }
+.results span { max-width: 26ch; font-size: .95rem; }
 
 
 @media (max-width: 860px) {
   .strat__head, .now { grid-template-columns: 1fr; }
-  .results li { grid-template-columns: 1fr; gap: .25rem; }
+  .now__intro { grid-template-columns: 1fr; gap: 1rem; }
+  .results { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .results li, .results li + li { padding: 0 1rem 0 0; border-right: 0; }
 }
 
 /* ==========================================================
